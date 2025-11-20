@@ -1,0 +1,79 @@
+<html>
+<head>
+<title>Cart</title>
+<style>
+    body { background-color: #eaea85; font-family: Arial; }
+    table { margin: 20px auto; border-collapse: collapse; width: 70%; }
+    td { padding: 10px; border: 1px solid #aaa; }
+    #cartDisplay img { width: 100px; height: 100px; }
+    h2 { text-align: center; }
+</style>
+
+<script>
+    
+function showBook() {
+    const bookData = {
+        "web technology": {
+            img: "https://imgs.search.brave.com/PC9hsae_k-T8sX77X52qJ0RtNQoaE15Ou0MyWwqtWqE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9uZXh1/emEuY29tL19uZXh0/L2ltYWdlP3VybD1o/dHRwczovL3Jlcy5j/bG91ZGluYXJ5LmNv/bS9keWZhNWFmaGUv/aW1hZ2UvdXBsb2Fk/L3YxNzE3NDkzMzM2/L2xlYXJuaW5nLXdl/Yi1kZXNpZ24tYm9v/a19oY2pid28ud2Vi/cCZ3PTM4NDAmcT03/NQ",
+            name: "Web Technologies",
+            author: "Uttam K. Roy",
+            publication: "Oxford University Press"
+        },
+        "php": {
+            img: "https://imgs.search.brave.com/80Tpe5JK4jVNYGnuM2IfijKPUaZCqOLTRWG2cf1iz6w/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZS5lYm9va3MuY29t/L2NvdmVyLzIwOTk3/NTM3MC5qcGc_d2lk/dGg9MjEwJmhlaWdo/dD0zMTUmcXVhbGl0/eT04NQ",
+            name: "PHP & MySQL Web Development",
+            author: "Luke Welling & Laura Thompson",
+            publication: "PEARSON"
+        },
+        "Data Structures": {
+            img: "https://imgs.search.brave.com/Py4LjBg21wZzfjzd0YSYEPJOqQZQm3Wmb7S_vmLiHXs/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NjFROEM5S1pFdkwu/anBn",
+            name: "DSA for Beginner",
+            author: "Jasmineet Kaur",
+            publication: "Tech Publications"
+        }
+    };
+
+    const selected = document.getElementById("bookSelect").value;
+    const book = bookData[selected];
+    
+    if (book) {
+        document.getElementById("cartDisplay").innerHTML = `
+            <h3>Selected Book</h3>
+            <table>
+                <tr>
+                    <td><img src="${book.img}"></td>
+                    <td>
+                        <b>Book:</b> ${book.name}<br>
+                        <b>Author:</b> ${book.author}<br>
+                        <b>Publication:</b> ${book.publication}
+                    </td>
+                </tr>
+            </table>
+        `;
+    } else {
+        document.getElementById("cartDisplay").innerHTML = "";
+    }
+}
+</script>
+</head>
+
+<body>
+<h2 >Cart Section</h2>
+<table align="center">
+<tr><td><b>BUY</b></td></tr>
+<tr>
+    <td>
+        <select id="bookSelect" onchange="showBook()">
+            <option value="">--Select a Book--</option>
+            <option value="web technology">Web Technology</option>
+            <option value="Data Structures">Data Structures</option>
+            <option value="php">PHP</option>
+        </select>
+    </td>
+</tr>
+</table>
+
+<div id="cartDisplay" style="text-align:center; margin-top:20px;"></div>
+
+</body>
+</html>
